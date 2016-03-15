@@ -1,8 +1,8 @@
-1 [Circuits](#circuits)
-1 [Elements](#elements)
-1 [Subscriptions](#subscriptions)
-1 [Components](#components)
-1 [Symbols](#symbols)
+1. [Circuits](#circuits)
+1. [Elements](#elements)
+1. [Subscriptions](#subscriptions)
+1. [Components](#components)
+1. [Symbols](#symbols)
 
 # Working Databases Shema
 
