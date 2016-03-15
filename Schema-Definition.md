@@ -1,3 +1,9 @@
+1 [Circuits](#circuits)
+1 [Elements](#elements)
+1 [Subscriptions](#subscriptions)
+1 [Components](#components)
+1 [Symbols](#symbols)
+
 # Working Databases Shema
 
 ## Circuits
@@ -45,6 +51,42 @@
 | name            | unique, sparce     |
 | owner._id       |                    |
 
+## Elements
+
+```js
+{
+  "_id": "22nytdn4QqKvSk2Av",              // Random.id()
+  "component": "resistor",                 // String           Element Component
+  "type": "ntc",                           // String           Element Type
+  "symbol": "r-ntc"                        // String           Symbol name
+  "added": new Date(1432937851208),        // Date             Element Addon Timestamp
+  "modified": new Date(1432937851208),     // Date             Modification Timestamp
+  "cid": "25fkmHMDeFp57ZqYg",              // Random.id()      Circuit Id
+  "transform": {                           // Object           Element position
+    "x": "12",                             // String           translateX
+    "y": "34",                             // String           translateY
+    "rot": "0"                             // String           rotateZ
+  },
+  "model": {
+    "name": "r",                           // String           Simulation model name
+    "options": {}                          // Object(String)   Simulation model options
+  }
+  "mentions": [                            // Array(String)    Mentioned Usernames
+    "username1"
+  ],
+  "owner": {                               // Object           Owner 
+    "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      Owner Id
+    "username": "john"                     // String           Owner Username
+  }
+}
+```
+
+#### Indexes
+
+| Fields          | Options            |
+| :-------------- | :----------------- |
+| cid, added      |                    |
+
 ## Subscriptions
 
 ```js
@@ -91,43 +133,6 @@
 | open            |                    |
 | alert           |                    |
 | unread          |                    |
-
-
-## Elements
-
-```js
-{
-  "_id": "22nytdn4QqKvSk2Av",              // Random.id()
-  "component": "resistor",                 // String           Element Component
-  "type": "ntc",                           // String           Element Type
-  "symbol": "r-ntc"                        // String           Symbol name
-  "added": new Date(1432937851208),        // Date             Element Addon Timestamp
-  "modified": new Date(1432937851208),     // Date             Modification Timestamp
-  "cid": "25fkmHMDeFp57ZqYg",              // Random.id()      Circuit Id
-  "transform": {                           // Object           Element position
-    "x": "12",                             // String           translateX
-    "y": "34",                             // String           translateY
-    "rot": "0"                             // String           rotateZ
-  },
-  "model": {
-    "name": "r",                           // String           Simulation model name
-    "options": {}                          // Object(String)   Simulation model options
-  }
-  "mentions": [                            // Array(String)    Mentioned Usernames
-    "username1"
-  ],
-  "owner": {                               // Object           Owner 
-    "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      Owner Id
-    "username": "john"                     // String           Owner Username
-  }
-}
-```
-
-#### Indexes
-
-| Fields          | Options            |
-| :-------------- | :----------------- |
-| cid, added      |                    |
 
 # Library Databases Schemas
 
