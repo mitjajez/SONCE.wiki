@@ -1,3 +1,5 @@
+### Table of Contents
+
 1. [Circuits](#circuits)
 1. [Elements](#elements)
 1. [Subscriptions](#subscriptions)
