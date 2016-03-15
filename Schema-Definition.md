@@ -1,0 +1,121 @@
+# Circuits
+
+```js
+{
+  "_id": "22nytdn4QqKvSk2Av",              // Random.id()
+  "name": "general",                       // String           Circuit Name
+  "type": "standalone",                    // String           Circuit Type: standalone, component
+  "created": new Date(1432937851208),      // Date             Creation Timestamp
+  "modified": new Date(1432937851208),     // Date             Modified Timestamp
+  "elements": 123,                         // Integer          Elements Counter
+  "usernames": [                           // Array(String)    Asociated Users
+      "username1",                         // String           User Username
+      "username2",
+      "username3"
+  ],
+  "owner": {                               // Object           Owner User
+    "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      User Id
+    "username": "john"                     // String           User Username
+  }
+}
+```
+
+#### Fields
+
+| Fields          | Type               | Description               |
+| :-------------- | :----------------- | :------------------------ |
+| _id             | Random.id()        | Circuit Id                |
+| name            | String             | Circuit Name              |
+| type            | String             | Circuit Type              |
+| created         | Date               | Creation Timestamp        |
+| modified        | Date               | Last Change Timestamp     |
+| elements        | Integer            | Elements Counter          |
+| usernames       | Array[String]      | Circuit Users             |
+| usernames.0     | String             | User Username             |
+| owner           | Object             | Owner User                |
+| owner._id       | Random.id()        | User Id                   |
+| owner.username  | String             | User Username             |
+
+#### Indexes
+
+| Fields          | Options            |
+| :-------------- | :----------------- |
+| name            | unique, sparce     |
+| owner._id       |                    |
+
+# Subscriptions
+
+```js
+{
+  "_id": "22nytdn4QqKvSk2Av",              // Random.id()
+  "name": "my-cool-projects",              // String           Subscription Name
+  "created": new Date(1432937851208),      // Date             Subscription Creation Timestamp
+  "lastseen": new Date(1432937851208),     // Date             Last Seen Timestamp
+  "cid": "25fkmHMDeFp57ZqYg",              // Random.id()      Circuit Id
+  "f": true,                               // Boolean          Favorited
+  "open": true,                            // Boolean          Is Circuit Opened
+  "alert": true,                           // Boolean          Circuit has unviewed changes for this user
+  "unread": 5,                             // Integer          Counter of unread changes with mentions
+  "u": {                                   // Object           User
+    "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      User Id
+    "username": "liam"                     // String           User Username
+  }
+}
+```
+
+#### Fields
+
+| Fields          | Type               | Description                                                        |
+| :-------------- | :----------------- | :----------------------------------------------------------------- |
+| _id             | Random.id()        | Subscriptions Id                                                   |
+| name            | String             | Subscription Name                                                  |
+| created         | Date               | Subscription Creation Timestamp                                    |
+| lastseen        | Date               | Last Seen Timestamp                                                |
+| cid             | Random.id()        | Circuit Id                                                         |
+| f               | Boolean            | Favorited                                                          |
+| open            | Boolean            | Is Circuit Opened                                                  |
+| alert           | Boolean            | Circuit has unread changes/messages for this user                  |
+| unread          | Integer            | Counter of unread changes/messages with mentions                   |
+| u               | Object             | User                                                               |
+| u._id           | Random.id()        | User Id                                                            |
+| u.username      | String             | User Username                                                      |
+
+#### Indexes
+
+| Fields          | Options            |
+| :-------------- | :----------------- |
+| cid, u._id      | unique             |
+| name            | unique             |
+| open            |                    |
+| alert           |                    |
+| unread          |                    |
+
+
+# Elements
+
+```js
+{
+  "_id": "22nytdn4QqKvSk2Av",              // Random.id()
+  "type": "p",                             // String           Element Type
+  "added": new Date(1432937851208),        // Date             Element Addon Timestamp
+  "modified": new Date(1432937851208),     // Date             Modification Timestamp
+  "cid": "25fkmHMDeFp57ZqYg",              // Random.id()      Circuit Id
+  "msg": "Yeah, doesn't seem to like it",  // String           Element Body
+  "url": [                                 // Array(String)    Element URLs
+    "http://google.com/"
+  ],
+  "mentions": [                            // Array(String)    Mentioned Usernames
+    "username1"
+  ],
+  "u": {                                   // Object           User
+    "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      User Id
+    "username": "john"                     // String           User Username
+  }
+}
+```
+
+#### Indexes
+
+| Fields          | Options            |
+| :-------------- | :----------------- |
+| cid, added      |                    |
