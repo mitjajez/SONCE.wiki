@@ -1,4 +1,6 @@
-# Circuits
+# Working Databases Shema
+
+## Circuits
 
 ```js
 {
@@ -43,7 +45,7 @@
 | name            | unique, sparce     |
 | owner._id       |                    |
 
-# Subscriptions
+## Subscriptions
 
 ```js
 {
@@ -91,28 +93,71 @@
 | unread          |                    |
 
 
-# Elements
+## Elements
 
 ```js
 {
   "_id": "22nytdn4QqKvSk2Av",              // Random.id()
-  "type": "p",                             // String           Element Type
+  "component": "resistor",                 // String           Element Component
+  "type": "ntc",                           // String           Element Type
+  "symbol": "r-ntc"                        // String           Symbol name
   "added": new Date(1432937851208),        // Date             Element Addon Timestamp
   "modified": new Date(1432937851208),     // Date             Modification Timestamp
   "cid": "25fkmHMDeFp57ZqYg",              // Random.id()      Circuit Id
-  "msg": "Yeah, doesn't seem to like it",  // String           Element Body
-  "url": [                                 // Array(String)    Element URLs
-    "http://google.com/"
-  ],
+  "transform": {                           // Object           Element position
+    "x": "12",                             // String           translateX
+    "y": "34",                             // String           translateY
+    "rot": "0"                             // String           rotateZ
+  },
+  "model": {
+    "name": "r",                           // String           Simulation model name
+    "options": {}                          // Object(String)   Simulation model options
+  }
   "mentions": [                            // Array(String)    Mentioned Usernames
     "username1"
   ],
-  "u": {                                   // Object           User
-    "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      User Id
-    "username": "john"                     // String           User Username
+  "owner": {                               // Object           Owner 
+    "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      Owner Id
+    "username": "john"                     // String           Owner Username
   }
 }
 ```
+
+#### Indexes
+
+| Fields          | Options            |
+| :-------------- | :----------------- |
+| cid, added      |                    |
+
+# Library Databases Schemas
+
+## Components
+```js
+{
+}
+```
+
+#### Fields
+
+| Fields          | Type               | Description                                                        |
+| :-------------- | :----------------- | :----------------------------------------------------------------- |
+
+#### Indexes
+
+| Fields          | Options            |
+| :-------------- | :----------------- |
+| cid, added      |                    |
+
+## Symbols
+```js
+{
+}
+```
+
+#### Fields
+
+| Fields          | Type               | Description                                                        |
+| :-------------- | :----------------- | :----------------------------------------------------------------- |
 
 #### Indexes
 
