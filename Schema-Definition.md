@@ -141,6 +141,25 @@
 ## Components
 ```js
 {
+  "_id": "22nytdn4QqKvSk2Av",              // Random.id()
+  "key": "d"                               // String
+  "name": "diode",                         // String           Component Name
+  "types": [                               // Array(String)    Component Types
+    "rectifier",                           // String           Component Type
+    "zener",                               // String           Component Type
+    "schottky"                             // String           Component Type
+  ],
+  "category": "semiconductors",            // String           Component Category
+  "tags": [                                // Array(String)    Component Tags
+    "pasive",                              // String           Component Tag
+  ],
+  "sim": {                                 // Object           Component Simulation
+    "key": "d",                            // String           Simulation Key
+    "model": "pn"                          // String           Simulation Model
+  },
+  "footprints": [                          // Array(String)    Component Footprints TODO: This is for PCB packet
+    ""                                     // String           Simulation Model
+  ]
 }
 ```
 
@@ -148,16 +167,47 @@
 
 | Fields          | Type               | Description                                                        |
 | :-------------- | :----------------- | :----------------------------------------------------------------- |
+| _id             | Random.id()        | Component Id                                                       |
+| key             | String             | Component Key                                                      |
+| name            | String             | Component Name                                                     |
+| types           | Array(String)      | Component Types                                                    |
+| types.0         | String             | Component Type                                                     |
+| category        | String             | Component Category                                                 |
+| tags            | Array(String)      | Component Types                                                    |
+| tags.0          | String             | Component Type                                                     |
+| sim             | Object             | Component Simulation                                               |
+| sim.key         | String             | Simulation Key                                                     |
+| sim.model       | String             | Simulation Model                                                   |
 
 #### Indexes
 
 | Fields          | Options            |
 | :-------------- | :----------------- |
-| cid, added      |                    |
+| _id             | unique             |
+| key             | unique             |
+| name            | unique             |
+| category        |                    |
 
 ## Symbols
 ```js
 {
+  "_id": "22nytdn4QqKvSk2Av",              // Random.id()
+  "key": "d-rectifier"                     // String           Symbol Key
+  "title": "Rectifier diode",              // String           Symbol Title
+  "svg": "d",                              // String           Symbol SVG definition name
+  "pins": [                                // Array(String)    Component Types
+    {
+      "key": "C",                          // String           Pin Id
+      "x":0,                               // String           Pin dX position
+      "y":-30                              // String           Pin dY position
+    },
+    {
+      "key": "A",                          // String           Pin Id
+      "x":0,                               // String           Pin dX position
+      "y":30                               // String           Pin dY position
+    },
+    ...    
+  ]
 }
 ```
 
