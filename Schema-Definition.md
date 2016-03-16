@@ -58,6 +58,10 @@
 ```js
 {
   "_id": "22nytdn4QqKvSk2Av",              // Random.id()
+  "name": "R2",                            // String           Element Name
+  "value": "10k",                          // String           Element Value
+                                           // (numbers with case sensitive characters)
+                                           // (p-piko, n-nano, u-micro, m-mili, k-kilo, M-mega, G-giga)
   "component": "resistor",                 // String           Element Component
   "type": "ntc",                           // String           Element Type
   "symbol": "r-ntc"                        // String           Symbol name
@@ -194,8 +198,9 @@
   "_id": "22nytdn4QqKvSk2Av",              // Random.id()
   "key": "d-rectifier"                     // String           Symbol Key
   "title": "Rectifier diode",              // String           Symbol Title
-  "svg": "d",                              // String           Symbol SVG definition name
-  "pins": [                                // Array(String)    Component Types
+  "unit": "mm",                            // String           Symbol measure unit
+  "svg": "d",                              // String           Symbol SVG def. name
+  "pins": [                                // Array(String)    Symbol Pins
     {
       "key": "C",                          // String           Pin Id
       "x":0,                               // String           Pin dX position
@@ -215,6 +220,15 @@
 
 | Fields          | Type               | Description                                                        |
 | :-------------- | :----------------- | :----------------------------------------------------------------- |
+| _id             | Random.id()        | Symbol Id                                                          |
+| key             | String             | Symbol Key                                                         |
+| title           | String             | Symbol Name                                                        |
+| unit            | String             | Symbol unit                                                        |
+| svg             | String             | Library SVG definition id                                          |
+| pins            | Array(String)      | Component Pins                                                     |
+| pins.key        | String             | Pin Key                                                            |
+| pins.x          | Integer            | Component Types                                                    |
+| pins.y          | Integer            | Component Type                                                     |
 
 #### Indexes
 
