@@ -106,6 +106,7 @@
   "open": true,                            // Boolean          Is Circuit Opened
   "alert": true,                           // Boolean          Circuit has unviewed changes for this user
   "unread": 5,                             // Integer          Counter of unread changes with mentions
+  "archived": false,                       // Boolean          Archived
   "u": {                                   // Object           User
     "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      User Id
     "username": "liam"                     // String           User Username
@@ -126,6 +127,7 @@
 | open            | Boolean            | Is Circuit Opened                                                  |
 | alert           | Boolean            | Circuit has unread changes/messages for this user                  |
 | unread          | Integer            | Counter of unread changes/messages with mentions                   |
+| archived        | Boolean            | Archived                                                           |
 | u               | Object             | User                                                               |
 | u._id           | Random.id()        | User Id                                                            |
 | u.username      | String             | User Username                                                      |
