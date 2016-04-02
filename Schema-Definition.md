@@ -18,12 +18,16 @@
   "created": new Date(1432937851208),      // Date             Creation Timestamp
   "modified": new Date(1432937851208),     // Date             Modified Timestamp
   "elements": 123,                         // Integer          Elements Counter
-  "usernames": [                           // Array(String)    Asociated Users
+  "members": [                             // Array(String)    Circuit Members
       "username1",                         // String           User Username
       "username2",
       "username3"
   ],
-  "owner": {                               // Object           Owner User
+  "moderators": [                          // Array(String)    Circuit Moderators
+      "username1",                         // String           User Username
+      "username2"
+  ],
+  "owner": {                               // Object           Circuit Owner User
     "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      User Id
     "username": "john"                     // String           User Username
   }
@@ -40,8 +44,10 @@
 | created         | Date               | Creation Timestamp        |
 | modified        | Date               | Last Change Timestamp     |
 | elements        | Integer            | Elements Counter          |
-| usernames       | Array[String]      | Circuit Users             |
-| usernames.0     | String             | User Username             |
+| members         | Array[String]      | Circuit Users             |
+| members.0       | String             | User Members              |
+| moderators      | Array[String]      | Circuit Moderators        |
+| moderators.0    | String             | User Username             |
 | owner           | Object             | Owner User                |
 | owner._id       | Random.id()        | User Id                   |
 | owner.username  | String             | User Username             |
@@ -62,7 +68,7 @@
   "value": "10k",                          // String           Element Value
                                            // (numbers with case sensitive characters)
                                            // (p-piko, n-nano, u-micro, m-mili, k-kilo, M-mega, G-giga)
-  "component": "resistor",                 // String           Element Component
+  "component": "resistor",                 // String           Component Name
   "type": "ntc",                           // String           Element Type
   "symbol": "r-ntc"                        // String           Symbol name
   "added": new Date(1432937851208),        // Date             Element Addon Timestamp
@@ -79,13 +85,31 @@
   }
   "mentions": [                            // Array(String)    Mentioned Usernames
     "username1"
-  ],
-  "owner": {                               // Object           Owner 
-    "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      Owner Id
-    "username": "john"                     // String           Owner Username
-  }
+  ]
 }
 ```
+#### Fields
+
+| Fields          | Type               | Description               |
+| :-------------- | :----------------- | :------------------------ |
+| _id             | Random.id()        | Element Id                |
+| name            | String             | Element Name              |
+| value           | String, RegEx      | Element Value             |
+| component       | String             | Component Name            |
+| type            | String             | Element Type              |
+| symbol          | String             | Symbol Name               |
+| added           | Date               | Element Addon Timestamp   |
+| modified        | Date               | Modification Timestamp    |
+| cid             | Random.id()        | Circuit Id                |
+| transform       | Array[String]      | Element position          |
+| transform.x     | String             | translateX                |
+| transform.y     | String             | translateY                |
+| transform.rot   | String             | rotateZ                   |
+| model           | Object             |                           |
+| model.name      | String             | Simulation model name     |
+| model.options   | Object             | Simulation model options  |
+| mentions        | Array[String]      | Mentioned Usernames       |
+
 
 #### Indexes
 
@@ -205,13 +229,13 @@
   "pins": [                                // Array(String)    Symbol Pins
     {
       "key": "C",                          // String           Pin Id
-      "x":0,                               // String           Pin dX position
-      "y":-30                              // String           Pin dY position
+      "x":0,                               // Integer          Pin dX position
+      "y":-30                              // Integer          Pin dY position
     },
     {
       "key": "A",                          // String           Pin Id
-      "x":0,                               // String           Pin dX position
-      "y":30                               // String           Pin dY position
+      "x":0,                               // Integer          Pin dX position
+      "y":30                               // Integer          Pin dY position
     },
     ...    
   ]
