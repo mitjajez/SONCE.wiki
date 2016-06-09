@@ -37,21 +37,21 @@
 
 #### Fields
 
-| Fields          | Type               | Description               |
-| :-------------- | :----------------- | :------------------------ |
-| _id             | Random.id()        | Circuit Id                |
-| name            | String             | Circuit Name              |
-| type            | String             | Circuit Type              |
-| created         | Date               | Creation Timestamp        |
-| modified        | Date               | Last Change Timestamp     |
-| elements        | Integer            | Elements Counter          |
-| members         | Array[String]      | Circuit Users             |
-| members.0       | String             | User Members              |
-| moderators      | Array[String]      | Circuit Moderators        |
-| moderators.0    | String             | User Username             |
-| owner           | Object             | Owner User                |
-| owner._id       | Random.id()        | User Id                   |
-| owner.username  | String             | User Username             |
+| Fields          | Type               | Description                                                        |
+| :-------------- | :----------------- | :----------------------------------------------------------------- |
+| _id             | Random.id()        | Circuit Id                                                         |
+| name            | String             | Circuit Name                                                       |
+| type            | String             | Circuit Type                                                       |
+| created         | Date               | Creation Timestamp                                                 |
+| modified        | Date               | Last Change Timestamp                                              |
+| elements        | Integer            | Elements Counter                                                   |
+| members         | Array[String]      | Circuit Users                                                      |
+| members.0       | String             | User Members                                                       |
+| moderators      | Array[String]      | Circuit Moderators                                                 |
+| moderators.0    | String             | User Username                                                      |
+| owner           | Object             | Owner User                                                         |
+| owner._id       | Random.id()        | User Id                                                            |
+| owner.username  | String             | User Username                                                      |
 
 #### Indexes
 
@@ -72,9 +72,14 @@
   "component": "r",                        // String           Component Key
   "type": "ntc",                           // String           Element Type
   "symbol": "r-ntc"                        // String           Symbol name
-  "added": new Date(1432937851208),        // Date             Element Addon Timestamp
-  "modified": new Date(1432937851208),     // Date             Modification Timestamp
   "cid": "25fkmHMDeFp57ZqYg",              // Random.id()      Circuit Id
+  "pins": [                                // Array(String)    Symbol Pins
+    {
+      "key": "C",                          // String           Pin Id
+      "x":0,                               // Integer          Pin dX position
+      "y":-30                              // Integer          Pin dY position
+      "net": "n3",                         // String           Pin Id
+    },
   "transform": {                           // Object           Element position
     "x": "12",                             // String           translateX
     "y": "34",                             // String           translateY
@@ -87,29 +92,36 @@
   "mentions": [                            // Array(String)    Mentioned Usernames
     "username1"
   ]
+  "added": new Date(1432937851208),        // Date             Element Addon Timestamp
+  "modified": new Date(1432937851208),     // Date             Modification Timestamp
 }
 ```
 #### Fields
 
-| Fields          | Type               | Description               |
-| :-------------- | :----------------- | :------------------------ |
-| _id             | Random.id()        | Element Id                |
-| name            | String             | Element Name              |
-| value           | String, RegEx      | Element Value             |
-| component       | String             | Component Key             |
-| type            | String             | Element Type              |
-| symbol          | String             | Symbol Name               |
-| added           | Date               | Element Addon Timestamp   |
-| modified        | Date               | Modification Timestamp    |
-| cid             | Random.id()        | Circuit Id                |
-| transform       | Array[String]      | Element position          |
-| transform.x     | String             | translateX                |
-| transform.y     | String             | translateY                |
-| transform.rot   | String             | rotateZ                   |
-| model           | Object             |                           |
-| model.name      | String             | Simulation model name     |
-| model.options   | Object             | Simulation model options  |
-| mentions        | Array[String]      | Mentioned Usernames       |
+| Fields          | Type               | Description                                                        |
+| :-------------- | :----------------- | :----------------------------------------------------------------- |
+| _id             | Random.id()        | Element Id                                                         |
+| name            | String             | Element Name                                                       |
+| value           | String, RegEx      | Element Value                                                      |
+| component       | String             | Component Key                                                      |
+| type            | String             | Element Type                                                       |
+| symbol          | String             | Symbol Name                                                        |
+| cid             | Random.id()        | Circuit Id                                                         |
+| pins            | Array(String)      | Component Pins                                                     |
+| pins.key        | String             | Pin Key                                                            |
+| pins.x          | Integer            | Pin position x                                                     |
+| pins.y          | Integer            | Pin position y                                                     |
+| pins.net        | String             | Net that pin is connected to                                       |
+| transform       | Array[String]      | Element position                                                   |
+| transform.x     | String             | translateX                                                         |
+| transform.y     | String             | translateY                                                         |
+| transform.rot   | String             | rotateZ                                                            |
+| model           | Object             |                                                                    |
+| model.name      | String             | Simulation model name                                              |
+| model.options   | Object             | Simulation model options                                           |
+| mentions        | Array[String]      | Mentioned Usernames                                                |
+| added           | Date               | Element Addon Timestamp                                            |
+| modified        | Date               | Modification Timestamp                                             |
 
 
 #### Indexes
@@ -137,16 +149,16 @@
 ```
 #### Fields
 
-| Fields          | Type               | Description               |
-| :-------------- | :----------------- | :------------------------ |
-| _id             | Random.id()        | Wire Id                   |
-| name            | String             | Wire Name                 |
-| d               | String             | Wire Data                 |
-| type            | String             | Wire Type                 |
-| pins            | Array[String]      | Connected Element Pins    |
-| added           | Date               | Wire Addon Timestamp      |
-| modified        | Date               | Modification Timestamp    |
-| cid             | Random.id()        | Circuit Id                |
+| Fields          | Type               | Description                                                        |
+| :-------------- | :----------------- | :----------------------------------------------------------------- |
+| _id             | Random.id()        | Wire Id                                                            |
+| name            | String             | Wire Name                                                          |
+| d               | String             | Wire Data                                                          |
+| type            | String             | Wire Type                                                          |
+| pins            | Array[String]      | Connected Element Pins                                             |
+| added           | Date               | Wire Addon Timestamp                                               |
+| modified        | Date               | Modification Timestamp                                             |
+| cid             | Random.id()        | Circuit Id                                                         |
 | mentions        | Array[String]      | Mentioned Usernames       |
 
 
@@ -292,8 +304,8 @@
 | svg             | String             | Library SVG definition id                                          |
 | pins            | Array(String)      | Component Pins                                                     |
 | pins.key        | String             | Pin Key                                                            |
-| pins.x          | Integer            | Component Types                                                    |
-| pins.y          | Integer            | Component Type                                                     |
+| pins.x          | Integer            | Pin position x                                                     |
+| pins.y          | Integer            | Pin position y                                                     |
 
 #### Indexes
 
