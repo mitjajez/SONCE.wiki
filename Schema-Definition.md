@@ -76,9 +76,9 @@
   "pins": [                                // Array(String)    Symbol Pins
     {
       "key": "C",                          // String           Pin Id
-      "x":0,                               // Integer          Pin dX position
-      "y":-30                              // Integer          Pin dY position
-      "net": "n3",                         // String           Pin Id
+      "x":0,                               // Number           Pin dX position
+      "y":-30                              // Number           Pin dY position
+      "net": "n3",                         // String           Net name that pin is connected to
     },
   "transform": {                           // Object           Element position
     "x": "12",                             // String           translateX
@@ -107,11 +107,11 @@
 | type            | String             | Element Type                                                       |
 | symbol          | String             | Symbol Name                                                        |
 | cid             | Random.id()        | Circuit Id                                                         |
-| pins            | Array(String)      | Component Pins                                                     |
-| pins.key        | String             | Pin Key                                                            |
-| pins.x          | Integer            | Pin position x                                                     |
-| pins.y          | Integer            | Pin position y                                                     |
-| pins.net        | String             | Net that pin is connected to                                       |
+| pins            | Array[Object]      | Component Pins                                                     |
+| pins.$.key      | String             | Pin Key                                                            |
+| pins.$.x        | Number             | Pin position x                                                     |
+| pins.$.y        | Number             | Pin position y                                                     |
+| pins.$.net      | String             | Net name that pin is connected to                                  |
 | transform       | Array[String]      | Element position                                                   |
 | transform.x     | String             | translateX                                                         |
 | transform.y     | String             | translateY                                                         |
@@ -180,7 +180,7 @@
   "f": true,                               // Boolean          Favorited
   "open": true,                            // Boolean          Is Circuit Opened
   "alert": true,                           // Boolean          Circuit has unviewed changes for this user
-  "unread": 5,                             // Integer          Counter of unread changes with mentions
+  "unread": 5,                             // Number           Counter of unread changes with mentions
   "archived": false,                       // Boolean          Archived
   "u": {                                   // Object           User
     "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      User Id
@@ -201,7 +201,7 @@
 | f               | Boolean            | Favorited                                                          |
 | open            | Boolean            | Is Circuit Opened                                                  |
 | alert           | Boolean            | Circuit has unread changes/messages for this user                  |
-| unread          | Integer            | Counter of unread changes/messages with mentions                   |
+| unread          | Number             | Counter of unread changes/messages with mentions                   |
 | archived        | Boolean            | Archived                                                           |
 | u               | Object             | User                                                               |
 | u._id           | Random.id()        | User Id                                                            |
@@ -280,13 +280,13 @@
   "pins": [                                // Array(String)    Symbol Pins
     {
       "key": "C",                          // String           Pin Id
-      "x":0,                               // Integer          Pin dX position
-      "y":-30                              // Integer          Pin dY position
+      "x":0,                               // Number           Pin dX position
+      "y":-30                              // Number           Pin dY position
     },
     {
       "key": "A",                          // String           Pin Id
-      "x":0,                               // Integer          Pin dX position
-      "y":30                               // Integer          Pin dY position
+      "x":0,                               // Number           Pin dX position
+      "y":30                               // Number           Pin dY position
     },
     ...    
   ]
@@ -304,8 +304,8 @@
 | svg             | String             | Library SVG definition id                                          |
 | pins            | Array(String)      | Component Pins                                                     |
 | pins.key        | String             | Pin Key                                                            |
-| pins.x          | Integer            | Pin position x                                                     |
-| pins.y          | Integer            | Pin position y                                                     |
+| pins.x          | Number             | Pin position x                                                     |
+| pins.y          | Number             | Pin position y                                                     |
 
 #### Indexes
 
