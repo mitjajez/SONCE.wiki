@@ -80,6 +80,7 @@
       "y":-30                              // Number           Pin dY position
       "net": "n3",                         // String           Net name that pin is connected to
     },
+  ],
   "transform": {                           // Object           Element position
     "x": "12",                             // String           translateX
     "y": "34",                             // String           translateY
@@ -138,7 +139,12 @@
   "name": "w3",                            // String           Wire Name
   "d": "M100 100 V 300 H 300",             // String           Wire data
   "type": "gnd",                           // String           Wire Type ("Power", ..)
-  "pins": [r1-2, c3-1],                    // Array(String)    Connected Element Pins
+  "pins": [                                // Array(Object)
+    {
+      "e":R2,                              // String           Element name that wire is connected to
+      "p":p                                // String           Pin id of Element that wire is connected to
+    },
+  ]
   "added": new Date(1432937851208),        // Date             Wire Addon Timestamp
   "modified": new Date(1432937851208),     // Date             Modification Timestamp
   "cid": "25fkmHMDeFp57ZqYg",              // Random.id()      Circuit Id
@@ -155,7 +161,9 @@
 | name            | String             | Wire Name                                                          |
 | d               | String             | Wire Data                                                          |
 | type            | String             | Wire Type                                                          |
-| pins            | Array[String]      | Connected Element Pins                                             |
+| pins            | Array[Object]      | Connected Element Pins                                             |
+| pins.$.e        | String             | Element name that wire is connected to                             |
+| pins.$.p        | String             | Pin id of Element that wire is connected to                        |
 | added           | Date               | Wire Addon Timestamp                                               |
 | modified        | Date               | Modification Timestamp                                             |
 | cid             | Random.id()        | Circuit Id                                                         |
