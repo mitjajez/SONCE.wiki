@@ -31,7 +31,7 @@
   "owner": {                               // Object           Circuit Owner User
     "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      User Id
     "username": "john"                     // String           User Username
-  }
+  },
 }
 ```
 
@@ -89,10 +89,10 @@
   "model": {
     "name": "r",                           // String           Simulation model name
     "options": {}                          // Object(String)   Simulation model options
-  }
+  },
   "mentions": [                            // Array(String)    Mentioned Usernames
     "username1"
-  ]
+  ],
   "added": new Date(1432937851208),        // Date             Element Addon Timestamp
   "modified": new Date(1432937851208),     // Date             Modification Timestamp
 }
@@ -109,10 +109,10 @@
 | symbol          | String             | Symbol Name                                                        |
 | cid             | Random.id()        | Circuit Id                                                         |
 | pins            | Array[Object]      | Component Pins                                                     |
-| pins.$.key      | String             | Pin Key                                                            |
-| pins.$.x        | Number             | Pin position x                                                     |
-| pins.$.y        | Number             | Pin position y                                                     |
-| pins.$.net      | String             | Net name that pin is connected to                                  |
+| pins.key        | String             | Pin Key                                                            |
+| pins.x          | Number             | Pin position x                                                     |
+| pins.y          | Number             | Pin position y                                                     |
+| pins.net        | String             | Net name that pin is connected to                                  |
 | transform       | Array[String]      | Element position                                                   |
 | transform.x     | String             | translateX                                                         |
 | transform.y     | String             | translateY                                                         |
@@ -144,13 +144,13 @@
       "e":R2,                              // String           Element name that wire is connected to
       "p":p                                // String           Pin id of Element that wire is connected to
     },
-  ]
+  ],
   "added": new Date(1432937851208),        // Date             Wire Addon Timestamp
   "modified": new Date(1432937851208),     // Date             Modification Timestamp
   "cid": "25fkmHMDeFp57ZqYg",              // Random.id()      Circuit Id
   "mentions": [                            // Array(String)    Mentioned Usernames
-    "username1"
-  ]
+    "username1",
+  ],
 }
 ```
 #### Fields
@@ -162,8 +162,8 @@
 | d               | String             | Wire Data                                                          |
 | type            | String             | Wire Type                                                          |
 | pins            | Array[Object]      | Connected Element Pins                                             |
-| pins.$.e        | String             | Element name that wire is connected to                             |
-| pins.$.p        | String             | Pin id of Element that wire is connected to                        |
+| pins.e          | String             | Element name that wire is connected to                             |
+| pins.p          | String             | Pin id of Element that wire is connected to                        |
 | added           | Date               | Wire Addon Timestamp                                               |
 | modified        | Date               | Modification Timestamp                                             |
 | cid             | Random.id()        | Circuit Id                                                         |
@@ -192,8 +192,8 @@
   "archived": false,                       // Boolean          Archived
   "u": {                                   // Object           User
     "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      User Id
-    "username": "liam"                     // String           User Username
-  }
+    "username": "liam",                    // String           User Username
+  },
 }
 ```
 
@@ -231,8 +231,8 @@
 ```js
 {
   "_id": "22nytdn4QqKvSk2Av",              // Random.id()
-  "key": "d"                               // String
-  "name": "diode",                         // String           Component Name
+  "key": "d-rectifier"                     // String
+  "name": "Diode rectifier",               // String           Component Name
   "types": [                               // Array(String)    Component Types
     "rectifier",                           // String           Component Type
     "zener",                               // String           Component Type
@@ -284,7 +284,7 @@
   "key": "d-rectifier"                     // String           Symbol Key
   "title": "Rectifier diode",              // String           Symbol Title
   "unit": "mm",                            // String           Symbol measure unit
-  "svg": "d",                              // String           Symbol SVG def. name
+  "svg": "d-rectifier-iec-eu-mm",          // String           Symbol SVG definition name
   "pins": [                                // Array(String)    Symbol Pins
     {
       "key": "C",                          // String           Pin Id
