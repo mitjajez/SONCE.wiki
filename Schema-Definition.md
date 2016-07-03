@@ -139,7 +139,7 @@
   "name": "w3",                            // String           Wire Name
   "d": "M100 100 V 300 H 300",             // String           Wire data
   "type": "gnd",                           // String           Wire Type ("Power", ..)
-  "pins": [                                // Array(Object)
+  "ends": [                                // Array(Object)
     {
       "e":R2,                              // String           Element name that wire is connected to
       "p":p                                // String           Pin id of Element that wire is connected to
@@ -161,9 +161,9 @@
 | name            | String             | Wire Name                                                          |
 | d               | String             | Wire Data                                                          |
 | type            | String             | Wire Type                                                          |
-| pins            | Array[Object]      | Connected Element Pins                                             |
-| pins.e          | String             | Element name that wire is connected to                             |
-| pins.p          | String             | Pin id of Element that wire is connected to                        |
+| ends            | Array[Object]      | Connected Element Pins                                             |
+| ends.e          | String             | Element name that wire is connected to                             |
+| ends.p          | String             | Pin id of Element that wire is connected to                        |
 | added           | Date               | Wire Addon Timestamp                                               |
 | modified        | Date               | Modification Timestamp                                             |
 | cid             | Random.id()        | Circuit Id                                                         |
@@ -190,7 +190,7 @@
   "alert": true,                           // Boolean          Circuit has unviewed changes for this user
   "unread": 5,                             // Number           Counter of unread changes with mentions
   "archived": false,                       // Boolean          Archived
-  "u": {                                   // Object           User
+  "user": {                                // Object           User
     "_id": "CABrXSHpDqbZXGkYR",            // Random.id()      User Id
     "username": "liam",                    // String           User Username
   },
@@ -211,9 +211,9 @@
 | alert           | Boolean            | Circuit has unread changes/messages for this user                  |
 | unread          | Number             | Counter of unread changes/messages with mentions                   |
 | archived        | Boolean            | Archived                                                           |
-| u               | Object             | User                                                               |
-| u._id           | Random.id()        | User Id                                                            |
-| u.username      | String             | User Username                                                      |
+| user            | Object             | User                                                               |
+| user._id        | Random.id()        | User Id                                                            |
+| user.username   | String             | User Username                                                      |
 
 #### Indexes
 
