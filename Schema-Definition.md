@@ -2,7 +2,7 @@
 
 1. [Circuits](#circuits)
 1. [Elements](#elements)
-1. [Wires](#wires)
+1. [Links](#links)
 1. [Subscriptions](#subscriptions)
 1. [Components](#components)
 1. [Symbols](#symbols)
@@ -131,21 +131,21 @@
 | :-------------- | :----------------- |
 | cid, added      |                    |
 
-## Wires
+## Links
 
 ```js
 {
   "_id": "22nytdn4QqKvSk2Av",              // Random.id()
-  "name": "w3",                            // String           Wire Name
-  "d": "M100 100 V 300 H 300",             // String           Wire data
-  "type": "gnd",                           // String           Wire Type ("Power", ..)
+  "name": "w3",                            // String           Linke Name
+  "d": "M100 100 V 300 H 300",             // String           Linke data
+  "type": "gnd",                           // String           Linke Type ("Power", ..)
   "ends": [                                // Array(Object)
     {
-      "e":R2,                              // String           Element name that wire is connected to
-      "p":p                                // String           Pin id of Element that wire is connected to
+      "e":R2,                              // String           Element name that link is connected to
+      "p":p                                // String           Pin id of Element that link is connected to
     },
   ],
-  "added": new Date(1432937851208),        // Date             Wire Addon Timestamp
+  "added": new Date(1432937851208),        // Date             Linke Addon Timestamp
   "modified": new Date(1432937851208),     // Date             Modification Timestamp
   "cid": "25fkmHMDeFp57ZqYg",              // Random.id()      Circuit Id
   "mentions": [                            // Array(String)    Mentioned Usernames
@@ -157,14 +157,14 @@
 
 | Fields          | Type               | Description                                                        |
 | :-------------- | :----------------- | :----------------------------------------------------------------- |
-| _id             | Random.id()        | Wire Id                                                            |
-| name            | String             | Wire Name                                                          |
-| d               | String             | Wire Data                                                          |
-| type            | String             | Wire Type                                                          |
+| _id             | Random.id()        | Linke Id                                                            |
+| name            | String             | Linke Name                                                          |
+| d               | String             | Linke Data                                                          |
+| type            | String             | Linke Type                                                          |
 | ends            | Array[Object]      | Connected Element Pins                                             |
-| ends.e          | String             | Element name that wire is connected to                             |
-| ends.p          | String             | Pin id of Element that wire is connected to                        |
-| added           | Date               | Wire Addon Timestamp                                               |
+| ends.e          | String             | Element name that link is connected to                             |
+| ends.p          | String             | Pin id of Element that link is connected to                        |
+| added           | Date               | Link Addon Timestamp                                               |
 | modified        | Date               | Modification Timestamp                                             |
 | cid             | Random.id()        | Circuit Id                                                         |
 | mentions        | Array[String]      | Mentioned Usernames       |
